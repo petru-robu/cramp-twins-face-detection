@@ -1,0 +1,12 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.env
+
+# Dataset and generated results
+/data/
+/output/
+
+# LaTeX build files (docs/report.pdf is kept)
+/docs/report/build/

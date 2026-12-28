@@ -1,0 +1,18 @@
+[project]
+name = "cramp-twins-face-detection"
+version = "0.1.0"
+description = "Face detection and character recognition in The Cramp Twins cartoon"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+]
+
+[project.scripts]
+cramp-twins-face-detection = "cramp_twins_face_detection:main"
+
+[build-system]
+requires = ["uv_build>=0.12.18,<0.13.0"]
+build-backend = "uv_build"

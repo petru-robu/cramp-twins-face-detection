@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[romanian]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+
+\lstset{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  breaklines=true,
+}
+
+% marks what is still to be written
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+
+\title{Detectarea și recunoașterea facială a personajelor din Gemenii Cramp}
+\author{Robu Petru Răzvan \\ Grupa 352}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Prezentare generală}
+
+\todo{rezumatul celor trei soluții, câte o idee principală pentru fiecare}
+
+\begin{itemize}
+  \item \textbf{Soluția 1} -- glisarea ferestrei cu caracteristici HOG: \todo{rezumat}
+  \item \textbf{Soluția 2} -- glisarea ferestrei cu caracteristici extrase de o rețea neuronală: \todo{rezumat}
+  \item \textbf{Soluția 3} -- rețea convoluțională pentru detectarea de obiecte: \todo{rezumat}
+\end{itemize}
+
+Fiecare soluție rezolvă ambele task-uri: detectarea tuturor fețelor (task 1) și recunoașterea personajelor Horace, Dorothy, Lucian și Wayne (task 2).
+
+\section{Datele}
+
+Datele de antrenare conțin 3000 de imagini cu 4621 de fețe adnotate, din cinci clase: \texttt{horace}, \texttt{dorothy}, \texttt{lucian}, \texttt{wayne} și \texttt{unknown}. Datele de validare conțin 200 de imagini adnotate în același format.
+
+\todo{observații despre date: dimensiunile și proporțiile fețelor, distribuția claselor}
+
+% Figure template:
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.6\linewidth]{file.png}
+%   \caption{Descriere.}
+%   \label{fig:name}
+% \end{figure}
+
+% Code template:
+% \begin{lstlisting}
+% code
+% \end{lstlisting}
+
+\section{Soluția 1: glisarea ferestrei cu caracteristici HOG}
+
+\subsection{Datele de antrenare}
+\todo{cum au fost obținute exemplele pozitive și negative}
+
+\subsection{Caracteristici și clasificator}
+\todo{descriptorul HOG, clasificatorul, valorile parametrilor}
+
+\subsection{Glisarea ferestrei}
+\todo{dimensiunile ferestrei, scalele, pasul, pragul, eliminarea detecțiilor suprapuse}
+
+\subsection{Recunoașterea personajelor}
+\todo{cum se obțin numele personajului și scorul pentru task 2}
+
+\section{Soluția 2: glisarea ferestrei cu caracteristici dintr-o rețea neuronală}
+
+\subsection{Datele de antrenare}
+\todo{cum au fost obținute exemplele; ce diferă față de soluția 1}
+
+\subsection{Rețeaua și clasificatorul}
+\todo{arhitectura, preantrenarea, clasificatorul, valorile parametrilor}
+
+\subsection{Glisarea ferestrei}
+\todo{ce se păstrează și ce diferă față de soluția 1}
+
+\subsection{Recunoașterea personajelor}
+\todo{cum se obțin numele personajului și scorul pentru task 2}
+
+\section{Soluția 3: rețea convoluțională pentru detectarea de obiecte}
+
+\subsection{Datele de antrenare}
+\todo{conversia adnotărilor, augmentări}
+
+\subsection{Arhitectura și antrenarea}
+\todo{Faster R-CNN sau YOLO, ponderile inițiale, valorile parametrilor}
+
+\subsection{Predicția}
+\todo{cum se obțin detecțiile pentru task 1 și task 2}
+
+\section{Rezultate}
+
+O detecție este corectă dacă are $IoU \geq 0.5$ cu o față adnotată. Pentru task 1 măsura este precizia medie (AP), iar pentru task 2 media preciziilor medii ale celor patru personaje (mAP).
+
+Am evaluat soluțiile cu scriptul oficial \texttt{evalueaza\_solutie.py}, pe cele 200 de imagini de validare (Tabelul~\ref{tab:results}). \todo{de rulat și de completat tabelul}
+
+\begin{table}[htbp]
+  \centering
+  \begin{tabular}{lcccccc}
+    \hline
+    & Task 1 & \multicolumn{5}{c}{Task 2} \\
+    Soluția & AP & Horace & Dorothy & Lucian & Wayne & mAP \\
+    \hline
+    1 (HOG) & -- & -- & -- & -- & -- & -- \\
+    2 (rețea neuronală) & -- & -- & -- & -- & -- & -- \\
+    3 (detector) & -- & -- & -- & -- & -- & -- \\
+    \hline
+  \end{tabular}
+  \caption{Performanța pe datele de validare.}
+  \label{tab:results}
+\end{table}
+
+\todo{graficele precizie-recall, comparația soluțiilor, exemple de greșeli}
+
+\section{Utilizarea instrumentelor AI}
+
+\todo{ce instrumente au fost folosite, cum au contribuit și cum a fost verificat codul generat}
+
+\end{document}
